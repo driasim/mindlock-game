@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindLock - Escape Room Puzzle Game</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+    <div id="ui-overlay">
+      <div id="hint-button" class="ui-button" aria-label="Get hint">
+        <span class="hint-icon">?</span>
+        <span id="hints-remaining">3</span>
+      </div>
+
+      <div id="timer">00:00</div>
+    </div>
+
+    <div id="inventory-bar" aria-label="Inventory">
+      <!-- Items added dynamically -->
+    </div>
+
+    <div id="message-box" class="hidden" role="alert" aria-live="polite">
+      <p id="message-text"></p>
+      <button id="message-close">OK</button>
+    </div>
+
+    <div id="puzzle-modal" class="hidden" role="dialog" aria-modal="true">
+      <div id="puzzle-content"></div>
+      <button id="puzzle-close" aria-label="Close puzzle">X</button>
+    </div>
+
+    <div id="victory-screen" class="hidden">
+      <h1>You Escaped!</h1>
+      <p>Time: <span id="final-time"></span></p>
+      <p>Hints Used: <span id="hints-used"></span></p>
+      <button id="play-again">Play Again</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>

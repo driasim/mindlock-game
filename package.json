@@ -1,0 +1,14 @@
+{
+  "name": "mindlock-game",
+  "version": "1.0.0",
+  "description": "Browser-based escape room puzzle game",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node js/tests.js",
+    "dev": "npx live-server --port=3000"
+  },
+  "keywords": ["game", "puzzle", "escape-room", "canvas"],
+  "author": "MindLock Team",
+  "license": "MIT"
+}

@@ -1,0 +1,245 @@
+/* MindLock - Escape Room Game Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #1a1a2e;
+  --bg-surface: #16213e;
+  --accent: #e94560;
+  --accent-secondary: #0f3460;
+  --text-primary: #eee;
+  --text-muted: #888;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#game-container {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  aspect-ratio: 16/9;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+}
+
+/* UI Overlay */
+#ui-overlay {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.ui-button {
+  background: var(--accent);
+  border: none;
+  padding: 8px 16px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ui-button:hover {
+  background: #ff6b6b;
+}
+
+.ui-button:focus {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+#timer {
+  background: var(--bg-surface);
+  padding: 8px 16px;
+  font-family: monospace;
+  font-size: 1.2rem;
+}
+
+/* Inventory Bar */
+#inventory-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 12px;
+}
+
+.inventory-item {
+  width: 60px;
+  height: 60px;
+  background: var(--bg-surface);
+  border: 2px solid var(--accent-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.inventory-item:hover {
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+.inventory-item.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.inventory-item img {
+  max-width: 50px;
+  max-height: 50px;
+}
+
+/* Message Box */
+#message-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-surface);
+  padding: 24px 32px;
+  border: 2px solid var(--accent);
+  max-width: 400px;
+  text-align: center;
+  z-index: 100;
+}
+
+#message-box p {
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+#message-close {
+  background: var(--accent);
+  border: none;
+  padding: 8px 24px;
+  color: white;
+  cursor: pointer;
+}
+
+/* Puzzle Modal */
+#puzzle-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-surface);
+  padding: 32px;
+  border: 2px solid var(--accent);
+  min-width: 300px;
+  z-index: 100;
+}
+
+#puzzle-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+#puzzle-close:hover {
+  color: var(--accent);
+}
+
+/* Combination Lock Puzzle */
+.combo-lock {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.combo-digit {
+  width: 50px;
+  height: 60px;
+  background: var(--bg-dark);
+  border: 2px solid var(--accent-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.combo-digit button {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.combo-digit span {
+  font-size: 1.5rem;
+  font-family: monospace;
+}
+
+/* Victory Screen */
+#victory-screen {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 200;
+}
+
+#victory-screen h1 {
+  font-size: 3rem;
+  color: var(--accent);
+}
+
+#play-again {
+  background: var(--accent);
+  border: none;
+  padding: 16px 48px;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-top: 24px;
+}
+
+/* Utility */
+.hidden {
+  display: none !important;
+}
+
+/* Hotspot highlight (debug) */
+.hotspot-debug {
+  position: absolute;
+  border: 2px dashed rgba(255, 0, 0, 0.5);
+  pointer-events: none;
+}
